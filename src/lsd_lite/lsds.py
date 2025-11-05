@@ -193,7 +193,7 @@ def get_lsds(
         label_descriptors.append(descriptor * (segmentation == label)[None, ...])
 
     descriptors = np.sum(np.array(label_descriptors), axis=0)
-    np.clip(descriptors, 0.0, 1.0, out=descriptors)
+    descriptors = np.clip(descriptors, 0.0, 1.0)
 
     return descriptors
 
